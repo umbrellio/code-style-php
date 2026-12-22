@@ -12,39 +12,28 @@ Install via composer:
 php composer.phar require --dev umbrellio/code-style-php
 ```
 
-Create config `ecs.yml`:
-
-```yaml
-imports:
-  - { resource: vendor/umbrellio/code-style-php/umbrellio-cs.yml }
-```
-
-If major version of [EasyCodingStandard](https://github.com/Symplify/EasyCodingStandard) 9 or higher
-create config `ecs.php`:
+Create config `ecs.php` ([EasyCodingStandard](https://github.com/Symplify/EasyCodingStandard) 13):
 
 ```php
 <?php
 
 declare(strict_types=1);
 
-use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
+use Symplify\EasyCodingStandard\Config\ECSConfig;
 
-return static function(ContainerConfigurator $containerConfigurator): void {
-    $containerConfigurator->import(__DIR__ . '/vendor/umbrellio/code-style-php/umbrellio-cs.php');
-};
+return ECSConfig::configure()
+    ->withSets([
+        __DIR__ . '/vendor/umbrellio/code-style-php/umbrellio-cs.php',
+    ]);
 ```
+
+Versions 1.x and 2.x of this package are for EasyCodingStandard 9 and lower.
 
 ---
 
 ### Usage
 
 Run in CLI:
-
-```
-vendor/bin/ecs check src --fix --config=ecs.yml
-```
-
-or:
 
 ```
 vendor/bin/ecs check src --fix --config=ecs.php
